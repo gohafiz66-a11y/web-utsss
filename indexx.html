@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio | Hafizul Karnain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+   
+    :root {
+      --primary: #020617;
+      --secondary: #0a1a3a;
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --light: #0f172a;
+      --text: #cbd5e1;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, sans-serif;
+      color: #f1f5f9;
+      background: #020617;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .navbar {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      background: rgba(2, 6, 23, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 3px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      font-family: Poppins, sans-serif;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-2) !important;
+    }
+
+    .nav-button {
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* ============================= */
+    /* 3. HERO */
+    /* ============================= */
+    .hero {
+      background: linear-gradient(135deg, #020617 0%, #0a1a3a 45%, #0f2a5a 100%);
+      color: #fff;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 70px;
+      padding: 75px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome,
+    .section-heading span,
+    .contact-box span {
+      color: var(--accent-2);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: Poppins, sans-serif;
+      font-size: clamp(42px, 5vw, 65px);
+      line-height: 1.15;
+      margin: 22px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-2);
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 550px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 22px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #60a5fa;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid #60a5fa;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: #020617;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 45px;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #3b82f6;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transition: 0.3s;
+      color: #fff;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-bg {
+      position: absolute;
+      width: 350px;
+      height: 420px;
+      background: var(--accent);
+      border-radius: 180px 180px 20px 20px;
+      opacity: 0.25;
+    }
+
+    .hero-image img {
+      position: relative;
+      width: 350px;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 180px 180px 20px 20px;
+      border: 6px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .photo-placeholder {
+      display: none;
+      position: relative;
+      width: 350px;
+      height: 420px;
+      border-radius: 180px 180px 20px 20px;
+      background: #0a1a3a;
+      border: 6px solid rgba(255, 255, 255, 0.2);
+      place-items: center;
+      align-content: center;
+      gap: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .photo-placeholder i {
+      font-size: 65px;
+      color: var(--accent-2);
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: 35px;
+      left: -20px;
+      background: #fff;
+      color: #020617;
+      padding: 17px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 10px 30px #0003;
+    }
+
+    .floating-card i {
+      font-size: 25px;
+      color: var(--accent);
+    }
+
+    .floating-card strong,
+    .floating-card small {
+      display: block;
+    }
+
+    .floating-card strong {
+      font-size: 12px;
+    }
+
+    .floating-card small {
+      color: #64748b;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+   
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+      font-family: Poppins, sans-serif;
+      font-size: 34px;
+      margin: 15px 0;
+      color: #fff;
+    }
+
+    .section-heading h2 strong {
+      color: var(--accent-2);
+    }
+
+    .section-heading p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: auto;
+    }
+
+   
+    .about {
+      background: linear-gradient(180deg, #020617 0%, #0a1a3a 100%);
+      background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-info h3 {
+      font-family: Poppins, sans-serif;
+      font-size: 27px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .about-info p {
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 17px;
+    }
+
+    .about-info .btn-primary {
+      margin-top: 15px;
+    }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 18px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .detail-item i {
+      color: var(--accent-2);
+      font-size: 20px;
+    }
+
+    .detail-item small,
+    .detail-item strong {
+      display: block;
+    }
+
+    .detail-item small {
+      color: #94a3b8;
+      font-size: 10px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-item strong {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      color: #fff;
+    }
+
+
+    .tentang {
+      background: linear-gradient(180deg, #0a1a3a 0%, #020617 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tentang::before {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(59, 130, 246, 0.25);
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      filter: blur(40px);
+    }
+
+    .tentang .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .tentang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .tentang-card {
+      background: #0a1a3a;
+      color: #fff;
+      padding: 35px 30px;
+      border-radius: 16px;
+      position: sticky;
+      top: 110px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .tentang-card h3 {
+      font-family: Poppins, sans-serif;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .tentang-card h3 span {
+      color: var(--accent-2);
+    }
+
+    .tentang-card p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #cbd5e1;
+    }
+
+    .tentang-card .quote {
+      margin-top: 25px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .tentang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tentang-item {
+      display: flex;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 22px;
+      border-radius: 14px;
+    }
+
+    .tentang-item i {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--accent-2);
+      border-radius: 12px;
+      font-size: 20px;
+    }
+
+    .tentang-item h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .tentang-item p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    
+    .skills {
+      background: linear-gradient(135deg, #020617 0%, #0f2a5a 100%);
+    }
+
+    .skills-grid,
+    .hobi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card,
+    .hobi-card {
+      padding: 32px 25px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: 0.3s;
+      color: #fff;
+    }
+
+    .skill-card:hover,
+    .hobi-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+    }
+
+    .skill-card i,
+    .hobi-icon {
+      color: var(--accent-2);
+      font-size: 30px;
+      margin-bottom: 22px;
+    }
+
+    .skill-card h3,
+    .hobi-card h3 {
+      font-size: 17px;
+      margin-bottom: 13px;
+      color: #fff;
+    }
+
+    .skill-card p,
+    .hobi-card p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.9;
+    }
+
+    
+    .experience {
+      background: linear-gradient(180deg, #0b1e3f 0%, #020617 100%);
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: auto;
+      border-left: 2px solid #3b82f6;
+      padding-left: 35px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #3b82f6;
+      left: -43px;
+      top: 4px;
+      border: 3px solid #020617;
+      box-shadow: 0 0 0 2px #3b82f6;
+    }
+
+    .timeline-date {
+      color: #60a5fa;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .timeline-item h3 {
+      margin: 12px 0 7px;
+      font-size: 19px;
+      font-family: Poppins, sans-serif;
+      color: #fff;
+    }
+
+    .timeline-item h4 {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .timeline-tags,
+    .hobi-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .timeline-tags span,
+    .hobi-tags span {
+      background: rgba(59, 130, 246, 0.15);
+      color: #bfdbfe;
+      border: 1px solid #3b82f6;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 20px;
+    }
+
+
+    .keluarga {
+      background: linear-gradient(180deg, #020617 0%, #0a1a3a 50%, #020617 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .keluarga::before {
+      content: "♥";
+      position: absolute;
+      font-size: 300px;
+      color: rgba(59, 130, 246, 0.08);
+      top: -50px;
+      right: -30px;
+      transform: rotate(15deg);
+    }
+
+    .keluarga-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .keluarga-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: 0.3s;
+    }
+
+    .keluarga-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .keluarga-img {
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+      background: #0a1a3a;
+      display: grid;
+      place-items: center;
+    }
+
+    .keluarga-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .keluarga-card:hover .keluarga-img img {
+      transform: scale(1.08);
+    }
+
+    .keluarga-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #fff;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #1e40af;
+      z-index: 2;
+    }
+
+    .keluarga-body {
+      padding: 22px;
+    }
+
+    .keluarga-body h3 {
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .keluarga-body p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .keluarga-body .date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 11px;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    
+    .mondok {
+      background: linear-gradient(135deg, #020617 0%, #0a2a5e 50%, #020617 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mondok::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.5;
+    }
+
+    .mondok .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mondok .section-heading p {
+      color: #cbd5e1;
+    }
+
+    .mondok-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .mondok-story {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(5px);
+    }
+
+    .mondok-story h3 {
+      font-family: Poppins, sans-serif;
+      font-size: 22px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .mondok-story h3 span {
+      color: #60a5fa;
+    }
+
+    .mondok-story p {
+      font-size: 13px;
+      line-height: 2;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .mondok-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .mondok-stat {
+      background: #0a1a3a;
+      color: #fff;
+      padding: 18px 10px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .mondok-stat strong {
+      display: block;
+      font-size: 22px;
+      font-family: Poppins, sans-serif;
+      color: #60a5fa;
+    }
+
+    .mondok-stat small {
+      font-size: 10px;
+      color: #cbd5e1;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mondok-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mondok-item {
+      display: flex;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .mondok-item .icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 22px;
+    }
+
+    .mondok-item h4 {
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .mondok-item p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .mondok-item .time {
+      font-size: 10px;
+      font-weight: 700;
+      color: #60a5fa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .mondok-satu {
+      background: #0a1a3a;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      padding: 14px;
+      margin-top: 30px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .momen-utama {
+      position: relative;
+      height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .momen-utama img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .momen-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #fff;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 20px;
+      z-index: 3;
+    }
+
+    .momen-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      align-content: center;
+      gap: 8px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #0a1a3a, #020617);
+    }
+
+    .momen-placeholder i {
+      font-size: 50px;
+      color: #60a5fa;
+    }
+
+    .momen-placeholder span {
+      font-weight: 700;
+      font-size: 16px;
+      display: block;
+    }
+
+    .momen-placeholder small {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      display: block;
+    }
+
+    .momen-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: #fff;
+      padding: 40px 20px 18px;
+      z-index: 2;
+    }
+
+    .momen-caption strong {
+      display: block;
+      font-family: Poppins, sans-serif;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .momen-caption span {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      display: block;
+    }
+
+    .momen-kecil-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .momen-kecil {
+      position: relative;
+      height: 110px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a1a3a;
+    }
+
+    .momen-kecil img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .momen-placeholder.kecil {
+      place-items: center;
+      align-content: center;
+      color: #60a5fa;
+      background: #0a1a3a;
+    }
+
+    .momen-placeholder.kecil i {
+      font-size: 28px;
+      color: #60a5fa;
+    }
+
+    .momen-placeholder.kecil span {
+      font-size: 11px;
+    }
+
+    .label-kecil {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+
+    .hobi {
+      background: linear-gradient(180deg, #0a1a3a 0%, #020617 100%);
+    }
+
+    .hobi-icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border-radius: 12px;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+
+    .hobi-card span {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .hobi-card h3 {
+      margin: 13px 0;
+      font-size: 19px;
+      line-height: 1.5;
+      font-family: Poppins, sans-serif;
+    }
+
+    .hobi-card p {
+      margin-bottom: 20px;
+    }
+
+
+    .contact {
+      background: #020617;
+      background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #020617 0%, #0f2a5a 100%);
+      padding: 75px 30px;
+      text-align: center;
+      border-radius: 16px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+    }
+
+    .contact-box h2 {
+      font-family: Poppins, sans-serif;
+      font-size: 36px;
+      margin: 20px 0;
+    }
+
+    .contact-box p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #cbd5e1;
+    }
+
+    footer {
+      background: #020617;
+      color: #fff;
+      padding: 30px 0;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-content p {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 17px;
+    }
+
+    .footer-social a:hover {
+      color: var(--accent-2);
+    }
+
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    #backTop:hover {
+      transform: translateY(-3px);
+    }
+
+    
+    @media (max-width: 1024px) {
+      nav {
+        gap: 14px;
+      }
+
+      nav a {
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        gap: 30px;
+      }
+
+      .hero-image img,
+      .hero-image .photo-placeholder,
+      .image-bg {
+        width: 290px;
+        height: 360px;
+      }
+
+      .skills-grid,
+      .hobi-grid,
+      .keluarga-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tentang-grid,
+      .mondok-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tentang-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        height: 70px;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #020617;
+        flex-direction: column;
+        padding: 25px 5%;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        align-items: flex-start;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-content,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin: auto;
+      }
+
+      .hero-buttons,
+      .social-links {
+        justify-content: center;
+      }
+
+      .hero-image {
+        margin-top: 35px;
+      }
+
+      .floating-card {
+        left: 0;
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero h2 {
+        font-size: 16px;
+      }
+
+      .hero-image img,
+      .hero-image .photo-placeholder,
+      .image-bg {
+        width: 260px;
+        height: 320px;
+      }
+
+      .skills-grid,
+      .hobi-grid,
+      .about-details,
+      .keluarga-grid,
+      .mondok-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .contact-box h2 {
+        font-size: 28px;
+      }
+
+      .momen-utama {
+        height: 260px;
+      }
+
+      .momen-kecil-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">PROFIL<span>PRIBADI.</span></a>
+      <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#tentang">Tentang Saya</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#keluarga">Momen Keluarga</a>
+        <a href="#mondok">Saat Mondok</a>
+        <a href="#hobi">Hobi</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-button">
+        Let's Talk <i class="fas fa-arrow-right"></i>
+      </a>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="welcome">WELCOME TO MY PROFIL PRIBADI SAYA</span>
+        <h1>Hallo, Saya<br /><span>Hafizul Karnain</span></h1>
+        <h2>Mahasiswa Teknologi Informasi</h2>
+        <p>
+          Saya merupakan mahasiswa yang sedang mempelajari dunia teknologi informasi,
+          khususnya pemrograman, pengembangan website, dan pengelolaan basis data.
+          Saya senang mencoba hal baru dan mengembangkan kemampuan melalui tugas
+          maupun proyek perkuliahan.
+        </p>
+        <div class="hero-buttons">
+          <a href="#tentang" class="btn-primary">
+            Explore My Profile <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+        <div class="social-links">
+          <a href="https://instagram.com/zlkarne_" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com/Apis S" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://tiktok.com/@apss635" target="_blank" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="https://wa.me/6283156931338" target="_blank" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="image-bg"></div>
+        <img
+          src="profil.jpg.jpeg"
+          alt="Foto profil"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <div class="photo-placeholder">
+          <i class="fas fa-user"></i>
+          <span>Ganti dengan foto profil</span>
+        </div>
+        <div class="floating-card">
+          <i class="fas fa-graduation-cap"></i>
+          <div>
+            <strong>MAHASISWA</strong>
+            <small>Technology Information</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span>ABOUT ME</span>
+        <h2>Mengenal <strong>Profil Saya</strong></h2>
+        <p>Informasi singkat mengenai diri dan kegiatan akademik saya.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-info">
+          <h3>Terus belajar, berkembang, dan mencoba hal baru.</h3>
+          <p>
+            Nama saya Hafizul Karnain. Saya adalah mahasiswa Program Studi Teknologi
+            Informasi dengan NIM 25TF024. Saat ini saya sedang memperdalam pengetahuan
+            tentang pemrograman dan teknologi digital.
+          </p>
+          <p>
+            Melalui kegiatan perkuliahan, praktikum, dan pengerjaan proyek, saya berusaha
+            meningkatkan kemampuan berpikir logis, bekerja sama, serta menyelesaikan
+            masalah secara bertahap.
+          </p>
+          <a href="assets/doc/Portfolio Hafizul Karnain.pdf" download class="btn-primary">
+            Unduh Profil <i class="fas fa-download"></i>
+          </a>
+        </div>
+
+        <div class="about-details">
+          <div class="detail-item">
+            <i class="fas fa-user"></i>
+            <div>
+              <small>Nama Lengkap</small>
+              <strong>HAFIZUL KARNAIN</strong>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-briefcase"></i>
+            <div>
+              <small>Profesi</small>
+              <strong>MAHASISWA</strong>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+              <small>Pendidikan</small>
+              <strong>S1</strong>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <small>Lokasi</small>
+              <strong>Indonesia</strong>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <small>Email</small>
+              <strong>gohafiz66@gmail.com</strong>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-globe"></i>
+            <div>
+              <small>Website</small>
+              <strong>gohafiz66@gmail.com</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tentang" id="tentang">
+    <div class="container">
+      <div class="section-heading">
+        <span>TENTANG SAYA</span>
+        <h2>Siapa <strong>Hafizul Karnain?</strong></h2>
+        <p>Cerita singkat tentang saya, dari keluarga, mondok, sampai kuliah.</p>
+      </div>
+
+      <div class="tentang-grid">
+        <div class="tentang-card">
+          <h3>Halo, Perkenalkan Saya</h3>
+          <p>
+            Saya Hafizul Karnain, biasa dipanggil Apis. Saya anak yang dibesarkan dalam
+            keluarga yang sederhana, tapi penuh dengan doa dan dukungan.
+          </p>
+          <p>
+            Dari kecil saya diajarkan untuk mandiri, hormat sama orang tua, dan jangan
+            pernah berhenti belajar.
+          </p>
+          <div class="quote">
+            "Ilmu yang bermanfaat adalah ilmu yang diamalkan. Belajar bukan cuma buat nilai,
+            tapi buat masa depan dan membanggakan orang tua."
+          </div>
+        </div>
+
+        <div class="tentang-list">
+          <div class="tentang-item">
+            <i class="fas fa-house-user"></i>
+            <div>
+              <h4>Anak Rumahan & Keluarga Banget</h4>
+              <p>
+                Saya paling senang kalau lagi kumpul sama keluarga. Momen makan bareng,
+                cerita bareng, sampai liburan bareng itu yang paling berharga buat saya.
+              </p>
+            </div>
+          </div>
+
+          <div class="tentang-item">
+            <i class="fas fa-mosque"></i>
+            <div>
+              <h4>Pernah Mondok</h4>
+              <p>
+                Pengalaman mondok ngajarin saya disiplin, sabar, dan hidup mandiri.
+                Bangun subuh, ngaji, belajar, sampai ngantri mandi, semua jadi kenangan
+                yang gak bakal dilupain.
+              </p>
+            </div>
+          </div>
+
+          <div class="tentang-item">
+            <i class="fas fa-laptop-code"></i>
+            <div>
+              <h4>Suka Teknologi & Ngoding</h4>
+              <p>
+                Sekarang saya fokus di Teknologi Informasi. Lagi belajar HTML, CSS, Python,
+                dan Database. Cita-cita saya pengen jadi programmer yang bisa banggain keluarga.
+              </p>
+            </div>
+          </div>
+
+          <div class="tentang-item">
+            <i class="fas fa-heart"></i>
+            <div>
+              <h4>Prinsip Hidup</h4>
+              <p>
+                Pelan-pelan tapi konsisten. Gak harus jadi yang paling pintar, yang penting
+                gak berhenti belajar dan selalu bersyukur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-heading">
+        <span>KEMAMPUAN</span>
+        <h2>Keahlian yang <strong>Saya Pelajari</strong></h2>
+        <p>Beberapa kemampuan yang sedang saya kembangkan selama perkuliahan.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card">
+          <i class="fas fa-code"></i>
+          <h3>HTML</h3>
+          <p>Mempelajari struktur halaman website menggunakan elemen HTML.</p>
+        </article>
+
+        <article class="skill-card">
+          <i class="fab fa-css3-alt"></i>
+          <h3>CSS</h3>
+          <p>Mengatur warna, tata letak, tipografi, dan tampilan website.</p>
+        </article>
+
+        <article class="skill-card">
+          <i class="fab fa-python"></i>
+          <h3>Python Dasar</h3>
+          <p>Menggunakan variabel, percabangan, perulangan, dan fungsi.</p>
+        </article>
+
+        <article class="skill-card">
+          <i class="fas fa-database"></i>
+          <h3>Basis Data</h3>
+          <p>Mempelajari SQL, pembuatan tabel, serta pengolahan data.</p>
+        </article>
+
+        <article class="skill-card">
+          <i class="fas fa-sitemap"></i>
+          <h3>Algoritma</h3>
+          <p>Memahami alur logika dan langkah penyelesaian masalah.</p>
+        </article>
+
+        <article class="skill-card">
+          <i class="fas fa-users"></i>
+          <h3>Kerja Sama Tim</h3>
+          <p>Berlatih berdiskusi dan menyelesaikan tugas kelompok.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-heading">
+        <span>PERJALANAN AKADEMIK</span>
+        <h2>Pendidikan & <strong>Pengalaman</strong></h2>
+        <p>Riwayat pendidikan dan kegiatan yang sedang saya jalani.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-date">Saat ini</span>
+          <h3>Mahasiswa Teknologi Informasi</h3>
+          <h4>Perguruan Tinggi</h4>
+          <p>
+            Mengikuti kegiatan perkuliahan dan mempelajari dasar-dasar teknologi informasi,
+            pemrograman, serta pengembangan sistem.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-date">Kegiatan Praktikum</span>
+          <h3>Praktikum Pemrograman Web</h3>
+          <h4>Perkuliahan</h4>
+          <p>
+            Membuat halaman website menggunakan HTML, CSS, dan JavaScript sesuai arahan
+            modul praktikum.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-date">Pendidikan Terakhir 2022 - 2025</span>
+          <h3>SMK - Jurusan Perbankan & Keuangan Mikro</h3>
+          <h4>SMK Al-Kautsar NW Reban Burung, Kec. Batukliang Utara, Kab. Lombok Tengah</h4>
+          <p>
+            Di SMK saya belajar dasar perbankan, akuntansi, keuangan mikro, pelayanan nasabah,
+            dan administrasi keuangan. Di sinilah saya belajar teliti soal uang, disiplin
+            administrasi, dan cara melayani orang dengan baik.
+          </p>
+          <p>
+            Dari jurusan ini juga saya belajar kalau teknologi dan keuangan itu nyambung banget,
+            makanya saya mutusin lanjut kuliah di Teknologi Informasi.
+          </p>
+          <div class="timeline-tags">
+            <span>🏦 Dasar Perbankan</span>
+            <span>📒 Akuntansi Dasar</span>
+            <span>💰 Keuangan Mikro</span>
+            <span>🤝 Pelayanan Nasabah</span>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-date">Pengalaman PKL</span>
+          <h3>Praktik Kerja Lapangan (PKL)</h3>
+          <h4>PT. Nabila Cahaya Ilahi - Travel Haji & Umroh</h4>
+          <p>
+            Selama PKL di PT. Nabila Cahaya Ilahi, saya belajar langsung dunia kerja di biro
+            travel haji & umroh. Bukan cuma teori di sekolah, tapi beneran bantu kerjaan
+            kantor sehari-hari.
+          </p>
+          <p>
+            Saya bantu administrasi pendaftaran jamaah, pengarsipan berkas, pencatatan keuangan,
+            melayani tamu yang datang, sampai bantu input data dan promosi travel di media sosial.
+          </p>
+          <div class="timeline-tags">
+            <span>✅ Administrasi Jamaah</span>
+            <span>✅ Arsip & Berkas</span>
+            <span>✅ Pencatatan Keuangan</span>
+            <span>✅ Melayani Customer</span>
+            <span>✅ Input Data</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section keluarga" id="keluarga">
+    <div class="container">
+      <div class="section-heading">
+        <span>MOMEN BERSAMA KELUARGA</span>
+        <h2>Keluarga Adalah <strong>Rumah Terbaik</strong></h2>
+        <p>
+          Momen sederhana yang paling berharga. Karena seberapa jauh pun pergi,
+          keluarga tetap tempat pulang.
+        </p>
+      </div>
+
+      <div class="keluarga-grid">
+        <article class="keluarga-card">
+          <div class="keluarga-img">
+            <span class="keluarga-badge">KELUARGA</span>
+            <img src="bersama.jpg.jpeg" alt="Momen Keluarga 1" />
+          </div>
+          <div class="keluarga-body">
+            <h3>Kumpul Bareng di Rumah</h3>
+            <p>
+              Momen paling sederhana tapi paling dirindukan. Makan bareng, ngobrol,
+              dan ketawa bareng satu keluarga.
+            </p>
+            <div class="date">
+              <i class="fas fa-calendar"></i> Setiap Pulang Ke Rumah
+            </div>
+          </div>
+        </article>
+
+        <article class="keluarga-card">
+          <div class="keluarga-img">
+            <span class="keluarga-badge">MOMEN</span>
+            <img src="wisuda.jpg.jpeg" alt="Momen Wisuda" />
+          </div>
+          <div class="keluarga-body">
+            <h3>Momen Pas Wisuda</h3>
+            <p>
+              Sholat Ied bareng, sungkeman sama orang tua, dan foto keluarga lengkap.
+              Momen yang selalu ditunggu setiap tahun.
+            </p>
+            <div class="date">
+              <i class="fas fa-calendar"></i> Wisuda
+            </div>
+          </div>
+        </article>
+
+        <article class="keluarga-card">
+          <div class="keluarga-img">
+            <span class="keluarga-badge">LIBURAN</span>
+            <img src="ortu.jpg.jpeg" alt="Liburan Keluarga" />
+          </div>
+          <div class="keluarga-body">
+            <h3>Liburan & Jalan Bareng</h3>
+            <p>
+              Jalan-jalan bareng keluarga, walaupun cuma keliling kota, rasanya udah
+              paling bahagia. Yang penting bareng-bareng.
+            </p>
+            <div class="date">
+              <i class="fas fa-calendar"></i> Libur Semester
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mondok" id="mondok">
+    <div class="container">
+      <div class="section-heading">
+        <span>SAAT MONDOK</span>
+        <h2>Kenangan <strong>Di Pondok</strong></h2>
+        <p>
+          Masa mondok adalah masa yang membentuk saya jadi pribadi yang lebih
+          disiplin dan mandiri.
+        </p>
+      </div>
+
+      <div class="mondok-grid">
+        <div>
+          <div class="mondok-story">
+            <h3>Cerita Saya <span>Saat Mondok</span></h3>
+            <p>
+              Mondok bukan cuma soal belajar kitab dan ngaji. Di pondok saya belajar
+              hidup mandiri, bangun lebih awal, antri mandi, masak sendiri, dan
+              menghargai waktu.
+            </p>
+            <p>
+              Awalnya berat, jauh dari orang tua dan kangen rumah. Tapi lama-lama pondok
+              jadi rumah kedua. Punya teman yang kayak saudara, ustadz yang kayak
+              orang tua sendiri.
+            </p>
+            <p>
+              Sampai sekarang, pelajaran dari pondok masih saya bawa ke kuliah.
+              Disiplin, sabar, dan selalu ingat untuk bersyukur.
+            </p>
+            <div class="mondok-stats">
+              <div class="mondok-stat">
+                <strong>100%</strong>
+                <small>Disiplin</small>
+              </div>
+              <div class="mondok-stat">
+                <strong>100%</strong>
+                <small>Mandiri</small>
+              </div>
+              <div class="mondok-stat">
+                <strong>∞</strong>
+                <small>Kenangan</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="mondok-satu">
+            <div class="momen-utama">
+              <span class="momen-badge">🕌 MOMEN PAS MONDOK</span>
+              <img
+                src="potbar.jpg.jpeg"
+                alt="Momen Pas Mondok"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+              />
+              <div class="momen-placeholder">
+                <i class="fas fa-mosque"></i>
+                <span>Foto Momen Pas Mondok</span>
+                <small>Ganti potbar.jpg.jpeg dengan foto pondok kamu</small>
+              </div>
+              <div class="momen-caption">
+                <strong>Kenangan Waktu Pas Mondok</strong>
+                <span>
+                  Ngaji, sholat berjamaah, makan bareng, sampai perpisahan.
+                  Semua jadi satu cerita yang gak bakal dilupain.
+                </span>
+              </div>
+            </div>
+
+            <div class="momen-kecil-grid">
+              <div class="momen-kecil">
+                <img
+                  src="ngaji.jpg.jpeg"
+                  alt="Ngaji Bareng"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <div class="momen-placeholder kecil">
+                  <i class="fas fa-book-quran"></i>
+                  <span>Ngaji</span>
+                </div>
+                <span class="label-kecil">Ngaji Bareng</span>
+              </div>
+
+              <div class="momen-kecil">
+                <img
+                  src="sholat.jpg.jpeg"
+                  alt="Sholat Berjamaah"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <div class="momen-placeholder kecil">
+                  <i class="fas fa-mosque"></i>
+                  <span>Sholat</span>
+                </div>
+                <span class="label-kecil">Sholat Berjamaah</span>
+              </div>
+
+              <div class="momen-kecil">
+                <img
+                  src="teman.jpg.jpeg"
+                  alt="Teman Santri"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <div class="momen-placeholder kecil">
+                  <i class="fas fa-users"></i>
+                  <span>Sahabat</span>
+                </div>
+                <span class="label-kecil">Teman Santri</span>
+              </div>
+
+              <div class="momen-kecil">
+                <img
+                  src="makan-bareng.jpg.jpeg"
+                  alt="Makan Bareng"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <div class="momen-placeholder kecil">
+                  <i class="fas fa-utensils"></i>
+                  <span>Makan</span>
+                </div>
+                <span class="label-kecil">Makan Bareng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mondok-timeline">
+          <div class="mondok-item">
+            <div class="icon"><i class="fas fa-sun"></i></div>
+            <div>
+              <span class="time">04.30 - Subuh</span>
+              <h4>Bangun & Sholat Subuh Berjamaah</h4>
+              <p>
+                Diawali dengan bangun pagi, sholat subuh berjamaah, dan wirid pagi
+                di masjid pondok.
+              </p>
+            </div>
+          </div>
+
+          <div class="mondok-item">
+            <div class="icon"><i class="fas fa-book-open"></i></div>
+            <div>
+              <span class="time">07.00 - Pagi</span>
+              <h4>Ngaji & Belajar Kitab</h4>
+              <p>
+                Belajar kitab, tahfidz, dan pelajaran pondok bersama ustadz dan
+                teman-teman santri.
+              </p>
+            </div>
+          </div>
+
+          <div class="mondok-item">
+            <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <div>
+              <span class="time">Siang - Sore</span>
+              <h4>Kegiatan & Kebersamaan</h4>
+              <p>
+                Piket kebersihan, olahraga bareng, makan bareng di dapur pondok,
+                sampai ngobrol santai sore hari.
+              </p>
+            </div>
+          </div>
+
+          <div class="mondok-item">
+            <div class="icon"><i class="fas fa-moon"></i></div>
+            <div>
+              <span class="time">Malam</span>
+              <h4>Muhadharoh & Istirahat</h4>
+              <p>
+                Belajar malam, muhadharoh, setor hafalan, lalu istirahat.
+                Besok diulang lagi dengan semangat baru.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hobi" id="hobi">
+    <div class="container">
+      <div class="section-heading">
+        <span>HOBI SAYA</span>
+        <h2>Hobi & <strong>Kegiatan Saya</strong></h2>
+        <p>
+          Selain kuliah dan ngoding, ini cara saya jaga badan tetap sehat
+          dan pikiran tetap fresh.
+        </p>
+      </div>
+
+      <div class="hobi-grid">
+        <article class="hobi-card">
+          <div class="hobi-icon">
+            <i class="fas fa-person-swimming"></i>
+          </div>
+          <span>OLAHRAGA AIR</span>
+          <h3>Renang</h3>
+          <p>
+            Renang jadi cara saya buat rileks. Di air, semua capek kuliah hilang.
+            Selain itu renang juga ngelatih napas, fokus, dan bikin badan lebih kuat.
+          </p>
+          <div class="hobi-tags">
+            <span>🏊 Gaya Bebas</span>
+            <span>💪 Latihan Napas</span>
+            <span>😌 Rileks</span>
+          </div>
+        </article>
+
+        <article class="hobi-card">
+          <div class="hobi-icon">
+            <i class="fas fa-person-running"></i>
+          </div>
+          <span>LARI PAGI</span>
+          <h3>Running</h3>
+          <p>
+            Running paling enak dilakuin pagi-pagi. Sambil dengerin musik, keliling
+            komplek, badan jadi seger. Dari running saya belajar disiplin dan
+            konsisten, walaupun cuma 15 menit.
+          </p>
+          <div class="hobi-tags">
+            <span>🏃 Lari Pagi</span>
+            <span>🎧 Dengerin Musik</span>
+            <span>🔥 Bakar Kalori</span>
+          </div>
+        </article>
+
+        <article class="hobi-card">
+          <div class="hobi-icon">
+            <i class="fas fa-table-tennis-paddle-ball"></i>
+          </div>
+          <span>OLAHRAGA RAKET</span>
+          <h3>Badminton</h3>
+          <p>
+            Badminton itu hobi dari dulu. Main bareng teman, ketawa bareng, sekaligus
+            olahraga. Main badminton ngajarin saya refleks cepat, strategi, dan
+            kerja sama.
+          </p>
+          <div class="hobi-tags">
+            <span>🏸 Smash</span>
+            <span>🤝 Main Bareng Teman</span>
+            <span>⚡ Refleks Cepat</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span>HUBUNGI SAYA</span>
+        <h2>Mari Terhubung</h2>
+        <p>
+          Saya terbuka untuk berdiskusi, belajar bersama, dan berkolaborasi
+          dalam kegiatan atau proyek teknologi.
+        </p>
+        <a href="mailto:gohafiz66@gmail.com" class="btn-primary">
+          Kirim Email <i class="fas fa-paper-plane"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <a href="#home" class="logo">PORTO<span>FOLIO.</span></a>
+      <p>© 2026 Hafizul Karnain - Personal Portfolio. All Rights Reserved.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="https://instagram.com/zlkarne_" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('#navMenu a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+
+      const backTop = document.getElementById('backTop');
+      if (backTop) {
+        backTop.style.display = scrollY > 500 ? 'block' : 'none';
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document
+      .querySelectorAll('.skill-card, .hobi-card, .keluarga-card, .tentang-item, .timeline-item, .mondok-item')
+      .forEach(el => {
+        el.classList.add('reveal');
+        observer.observe(el);
+      });
+
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<button id="backTop"><i class="fas fa-arrow-up"></i></button>'
+    );
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#backTop')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  </script>
+</body>
+</html>
